@@ -1,0 +1,513 @@
+{
+  "mode": "live",
+  "passed": 25,
+  "total": 25,
+  "details": [
+    {
+      "id": "T1",
+      "category": "text",
+      "question": "What is the difference between a parameter and a hyperparameter, and on which data split should hyperparameters be chosen?",
+      "ok": true,
+      "answer": "According to Section 1.6 (Parameters and Hyperparameters, page 8), a parameter is an internal setting of a model whose value is learned automatically from the training data (such as the weights of a linear model or split points of a decision tree). In contrast, a hyperparameter (Definition 1.6.1) is a setting chosen by the practitioner before training begins that controls the learning process or model flexibility (such as the number of neighbours, depth of a tree, or penalty strength). Furthermore, as stated in Section 1.6 and Section 5.1 (Validation set, page 24), hyperparameters are chosen by comparing performance on held-out validation data, never on the final test data.",
+      "sources": [
+        {
+          "section": "1.6 Parameters and Hyperparameters",
+          "page": 8,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "5.1 Splitting the Data",
+          "page": 24,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 2376.2
+    },
+    {
+      "id": "T2",
+      "category": "text",
+      "question": "Why does scaling features before splitting the dataset cause data leakage?",
+      "ok": true,
+      "answer": "Scaling features before splitting the dataset causes data leakage because calculating feature averages (or learning any parameters from data, such as scaling) on the full dataset incorporates information from the evaluation data into the training process. As stated in Definition 5.1.2 and section 5.1 (page 24, [C1]), data leakage occurs when information from the evaluation data finds its way into training, making a model appear far better than it really is. Every step that learns anything from data—including scaling—must be fitted on the training portion only and then applied unchanged to validation and test data (section 5.1, page 24, [C2]).",
+      "sources": [
+        {
+          "section": "5.1 Splitting the Data",
+          "page": 24,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "math_calls": [
+        {
+          "ok": true,
+          "expression": "0",
+          "variables": {},
+          "result": 0
+        }
+      ],
+      "latency_ms": 5566.1
+    },
+    {
+      "id": "T3",
+      "category": "text",
+      "question": "What is the curse of dimensionality and how does it affect k-nearest neighbours?",
+      "ok": true,
+      "answer": "According to Definition 6.1.2 in Machine Learning Essentials (Section 6.1 k-Nearest Neighbours, page 30), the curse of dimensionality is the collection of problems that arise as the number of features grows: the space becomes so vast that any realistic dataset covers it only sparsely, and the distances between points become nearly equal, so that the idea of a \"nearest\" neighbour loses its meaning. Furthermore, Section 6.2 Chapter Summary (page 31) notes that distance-based methods require scaling and suffer from this curse of dimensionality.",
+      "sources": [
+        {
+          "section": "6.1 k -Nearest Neighbours",
+          "page": 30,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "6.2 Naïve Bayes",
+          "page": 31,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 1599.9
+    },
+    {
+      "id": "T4",
+      "category": "text",
+      "question": "Why can a single perceptron not solve the XOR problem, and how does a multi-layer perceptron solve it?",
+      "ok": true,
+      "answer": "According to Section 8.1 (PDF page 38, [C1] and [C2]), a single perceptron cannot solve the XOR problem because the XOR problem asks a model to output \"yes\" when exactly one of two binary inputs is on, and no single straight line can separate these cases. A multi-layer perceptron (MLP) or feed-forward network solves it by using hidden layers, which are needed for nonlinear patterns, as hidden layers build more abstract features from previous ones [C1, C2].",
+      "sources": [
+        {
+          "section": "8.1 From Neurons to Networks",
+          "page": 38,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 1426.2
+    },
+    {
+      "id": "T5",
+      "category": "text",
+      "question": "Why can k-means converge to a poor clustering, and how does k-means++ help?",
+      "ok": true,
+      "answer": "K-means can converge to a poor clustering (a local optimum—a reasonable but not the best grouping) depending on where the centroids start. K-means++ helps by spreading the starting centroids apart, which greatly reduces this risk (as covered in Section 9.1 Clustering, PDF page 43).",
+      "sources": [
+        {
+          "section": "9.1 Clustering",
+          "page": 43,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 7723.0
+    },
+    {
+      "id": "TB1",
+      "category": "table",
+      "question": "Which algorithms are slow to scale to big data?",
+      "ok": true,
+      "answer": "According to Table A.1.1 (\"A practical guide to the algorithms in this book\") in Section A.1 on PDF page 47, the algorithms that are slow to scale to big data are:\n1. k-nearest neighbours\n2. Kernel SVM",
+      "sources": [
+        {
+          "section": "A.1 Algorithm Selection Guide",
+          "page": 47,
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 1224.6
+    },
+    {
+      "id": "TB2",
+      "category": "table",
+      "question": "How do ordinary least squares, ridge regression, and lasso regression compare on handling correlated features and having a direct formula available?",
+      "ok": true,
+      "answer": "According to Table 3.5.1 in Section 3.5 Regularisation (PDF page 18), ordinary least squares, ridge regression, and lasso regression compare as follows regarding correlated features and direct formulas: \n1. Handling correlated features: Ordinary least squares handles them poorly, ridge handles them well, and lasso keeps one and drops others.\n2. Direct formula available: Ordinary least squares has a direct formula available (yes), ridge also has a direct formula available (yes), whereas lasso does not have a direct formula available (no).",
+      "sources": [
+        {
+          "section": "3.5 Regularisation",
+          "page": 18,
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 3907.7
+    },
+    {
+      "id": "TB3",
+      "category": "table",
+      "question": "Which distance measure is typically used for documents and word/image embeddings, and which is used for binary codes or categorical data?",
+      "ok": true,
+      "answer": "According to Section 6.1 (\"k-Nearest Neighbours\", PDF Page 30, Table 6.1.1):\n\n- **Cosine distance** (which measures the difference in direction only) is typically used for documents, as well as word and image embeddings.\n- **Hamming distance** (which measures the number of positions that differ) is typically used for binary codes and categorical data.",
+      "sources": [
+        {
+          "section": "6.1 k -Nearest Neighbours",
+          "page": 30,
+          "type": "table",
+          "label": "Table 6.1.1"
+        },
+        {
+          "section": "6.1 k -Nearest Neighbours",
+          "page": 30,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 55285.8
+    },
+    {
+      "id": "TB4",
+      "category": "table",
+      "question": "When training error is low and validation error is high, what is the diagnosis and what remedies are listed?",
+      "ok": true,
+      "answer": "According to Section 5.5 Diagnosing Problems (Table 5.5.1, PDF Page 28), when training error is low and validation error is high, the diagnosis is Overfitting (high variance). The listed remedies are: more data, regularisation, simpler model, early stopping, augmentation.",
+      "sources": [
+        {
+          "section": "5.5 Diagnosing Problems",
+          "page": 28,
+          "type": "table",
+          "label": "Table 5.5.1"
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 4770.6
+    },
+    {
+      "id": "TB5",
+      "category": "table",
+      "question": "How do bagging/random forest and gradient boosting differ in their typical base learners and what they mainly reduce?",
+      "ok": true,
+      "answer": "According to Table 7.2.1 in Section 7.2 Ensemble Methods (PDF Page 35), bagging and random forest typically use deep trees as base learners and mainly reduce variance. In contrast, gradient boosting typically uses shallow trees as base learners and mainly reduces bias.",
+      "sources": [
+        {
+          "section": "7.2 Ensemble Methods",
+          "page": 35,
+          "type": "table",
+          "label": "Table 7.2.1"
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 1235.7
+    },
+    {
+      "id": "F1",
+      "category": "figure",
+      "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+      "ok": true,
+      "answer": "Based on Figure 7.1.1 (Section 7.1 Decision Trees, PDF page 33), for an applicant with an income above 40k, the tree checks the debt ratio: if the debt ratio is above 0.45, it leads to a 'Reject' leaf. Since the applicant's debt ratio is 0.5 (which is greater than 0.45), the prediction is Reject, so the loan is not approved.",
+      "sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 4035.8
+    },
+    {
+      "id": "F2",
+      "category": "figure",
+      "question": "What is the fitted regression line equation shown in Figure 3.2.1?",
+      "ok": true,
+      "answer": "According to Figure 3.2.1 in Section 3.2 (PDF page 16), the fitted least-squares regression line equation is $\\hat{y} = 1.91x + 3.43$.",
+      "sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "figure",
+          "label": "Figure 3.2.1"
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 4067.5
+    },
+    {
+      "id": "F3",
+      "category": "figure",
+      "question": "In Figure 5.3.1 comparing ROC curves on the same test data, which classifier has the higher AUC and what are the AUC values of both?",
+      "ok": true,
+      "answer": "According to Figure 5.3.1 in section 5.4 Choosing Hyperparameters (PDF page 27), the k-NN (k=15) classifier has the higher AUC with a value of 0.95. The logistic regression classifier has an AUC of 0.86. (The difference is 0.95 - 0.86 = 0.09).",
+      "sources": [
+        {
+          "section": "5.4 Choosing Hyperparameters",
+          "page": 27,
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "math_calls": [
+        {
+          "ok": true,
+          "expression": "0.95 - 0.86",
+          "variables": {},
+          "result": 0.09
+        }
+      ],
+      "latency_ms": 5651.3
+    },
+    {
+      "id": "F4",
+      "category": "figure",
+      "question": "In Figure 8.1.1, how many units are in each layer of the neural network and how many total parameters does it have?",
+      "ok": true,
+      "answer": "According to Section 8.1 From Neurons to Networks, Figure 8.1.1 (PDF page 39), the fully connected network has the following structure:\n- Input layer: 3 units (blue circles)\n- Hidden 1 layer: 4 units (blue circles)\n- Hidden 2 layer: 4 units (blue circles)\n- Output layer: 2 units (orange circles)\n\nIt contains a total of 46 learned parameters (36 weight arrows plus 10 biases).",
+      "sources": [
+        {
+          "section": "8.1 From Neurons to Networks",
+          "page": 39,
+          "type": "figure",
+          "label": "Figure 8.1.1"
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 1799.4
+    },
+    {
+      "id": "F5",
+      "category": "figure",
+      "question": "According to the PCA scree plot in Figure 9.3.1 for 8x8 digit images, roughly how many of the 64 components retain 90% of the variation?",
+      "ok": true,
+      "answer": "According to Figure 9.3.1 (Section 9.3 Dimensionality Reduction, PDF page 45), about 20 of the 64 components retain 90% of the variation.",
+      "sources": [
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 45,
+          "type": "figure",
+          "label": "Figure 9.3.1"
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 5887.4
+    },
+    {
+      "id": "C1",
+      "category": "calculation",
+      "question": "House-price model: 70 m², 5 years old. Price?",
+      "ok": true,
+      "answer": "Using the linear house-price model formula from Chapter 3.2 (PDF page 16, [C2]): Price ($1000) = 40 + 2.1 * Area (m^2) - 1.5 * Age (years). Substituting Area = 70 and Age = 5: Price = 40 + (2.1 * 70) - (1.5 * 5) = 40 + 147 - 7.5 = 179.5 thousand dollars ($179,500).",
+      "sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "math_calls": [
+        {
+          "ok": true,
+          "expression": "40 + 2.1 * 70 - 1.5 * 5",
+          "variables": {},
+          "result": 179.5
+        }
+      ],
+      "latency_ms": 11904.7
+    },
+    {
+      "id": "C2",
+      "category": "calculation",
+      "question": "In the medical-test example (95% detection in ill people, 5% false positive in healthy people), roughly what percentage of positive results are true cases if the disease affects 10% of people?",
+      "ok": true,
+      "answer": "Based on the worked example in Section 2.2 (\"Probability and Uncertainty\", PDF page 11) and Exercise 2.1 (PDF page 14), we can calculate the percentage of positive results that are true cases when the disease affects 10% of the population.\n\nStep-by-step calculation:\n1. Out of a population of 10,000 people, a 10% disease prevalence means: Ill = 10,000 * 0.10 = 1,000 people; Healthy = 10,000 - 1,000 = 9,000 people.\n2. True positives (95% detection rate in ill people): 1,000 * 0.95 = 950 true positives.\n3. False positives (5% false positive rate in healthy people): 9,000 * 0.05 = 450 false positives.\n4. Total positive results: 950 + 450 = 1,400 positive results.\n5. Fraction of true cases among positive results: 950 / 1,400 ≈ 0.67857 (or about 67.9%).\n\nThus, roughly 67.9% of positive results are true cases.",
+      "sources": [
+        {
+          "section": "2.2 Probability and Uncertainty",
+          "page": 11,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "Chapter 2 Exercises",
+          "page": 14,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "math_calls": [
+        {
+          "ok": true,
+          "expression": "total_people = 10000\nill = total_people * 0.10\nhealthy = total_people * 0.90\ntrue_positives = ill * 0.95\nfalse_positives = healthy * 0.05\ntotal_positives = true_positives + false_positives\nfraction_true = true_positives / total_positives\npercentage_true = fraction_true * 100\nround(percentage_true, 1)",
+          "variables": {},
+          "result": 67.9
+        }
+      ],
+      "latency_ms": 10775.3
+    },
+    {
+      "id": "C3",
+      "category": "calculation",
+      "question": "In the fraud detector example (10,000 transactions, 100 fraudulent), if the threshold is lowered and it flags 300 transactions with 95 of them fraudulent, what are its precision and recall?",
+      "ok": true,
+      "answer": "According to Exercise 5.1 in Chapter 5 Exercises (PDF page 28, [C1]), along with the definitions of precision and recall in Section 5.3 (PDF page 26, Table 5.3.2 [C3] and Definition 5.3.2/5.3.3 [C2]), precision is calculated as TP / (TP + FP) (the fraction of flagged cases that are truly positive) and recall is calculated as TP / (TP + FN) (the fraction of truly positive cases that are flagged). Given 100 total fraudulent transactions in the dataset (true positives + false negatives = 100), if the model flags 300 transactions (TP + FP = 300) and 95 of them are fraudulent (TP = 95):\n\n1. Precision = 95 / 300 = 0.3167 (or about 31.7%)\n2. Recall = 95 / 100 = 0.95 (or 95.0%)",
+      "sources": [
+        {
+          "section": "Chapter 5 Exercises",
+          "page": 28,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 26,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 26,
+          "type": "table",
+          "label": "Table 5.3.2"
+        }
+      ],
+      "math_calls": [
+        {
+          "ok": true,
+          "expression": "precision = 95 / 300",
+          "variables": {},
+          "result": 0.316667
+        },
+        {
+          "ok": true,
+          "expression": "recall = 95 / 100",
+          "variables": {},
+          "result": 0.95
+        }
+      ],
+      "latency_ms": 12953.4
+    },
+    {
+      "id": "C4",
+      "category": "calculation",
+      "question": "Using the sigmoid formula in the book, what probability does a weighted score z = 2 produce?",
+      "ok": true,
+      "answer": "According to Section 4.1 (PDF Page 20), the sigmoid function is given by Formula (4.1.1): sigmoid(z) = 1 / (1 + e^(-z)). Evaluating this for a weighted score z = 2 gives 0.880797 (or approximately 0.881).",
+      "sources": [
+        {
+          "section": "4.1 Logistic Regression",
+          "page": 20,
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "math_calls": [
+        {
+          "ok": true,
+          "expression": "sigmoid(2)",
+          "variables": {},
+          "result": 0.880797
+        }
+      ],
+      "latency_ms": 10164.7
+    },
+    {
+      "id": "C5",
+      "category": "calculation",
+      "question": "Using the fitted line in Figure 3.2.1 (y_hat = 1.91x + 3.43), what is the predicted target y when x = 6, and what is the residual if the actual y is 15?",
+      "ok": true,
+      "answer": "According to Section 3.2 Fitting by Least Squares (PDF Page 16, Figure 3.2.1), the fitted line equation is given as y_hat = 1.91x + 3.43. First, we calculate the predicted target y when x = 6:\n\nPredicted y = 1.91 * 6 + 3.43 = 11.46 + 3.43 = 14.89.\n\nNext, according to Section 3.2, the residual is defined as the difference between the true target and the model's prediction (residual = true target - prediction). Given that the actual y is 15:\n\nResidual = 15 - 14.89 = 0.11.",
+      "sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "figure",
+          "label": "Figure 3.2.1"
+        },
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 15,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "math_calls": [
+        {
+          "ok": true,
+          "expression": "1.91 * 6 + 3.43",
+          "variables": {},
+          "result": 14.89
+        },
+        {
+          "ok": true,
+          "expression": "15 - 14.89",
+          "variables": {},
+          "result": 0.11
+        }
+      ],
+      "latency_ms": 5738.4
+    },
+    {
+      "id": "O1",
+      "category": "out_of_book_or_false",
+      "question": "Does ridge regression set weights to exactly zero?",
+      "ok": true,
+      "answer": "No, ridge regression does not set weights to exactly zero. As stated in Section 3.5 Regularisation (PDF Page 18, Table 3.5.1 and text), ridge regression shrinks all weights smoothly towards zero and rarely sets any weight exactly to zero (unlike lasso regression, which does set weights to exactly zero).",
+      "sources": [
+        {
+          "section": "3.5 Regularisation",
+          "page": 18,
+          "type": "table",
+          "label": "Table 3.5.1"
+        },
+        {
+          "section": "3.5 Regularisation",
+          "page": 17,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "math_calls": [],
+      "latency_ms": 5203.7
+    },
+    {
+      "id": "O2",
+      "category": "out_of_book_or_false",
+      "question": "What is the exact formula for sinusoidal positional encoding in the Transformer architecture?",
+      "ok": true,
+      "answer": "I don't know. That information is not covered in Machine Learning Essentials.",
+      "sources": [],
+      "math_calls": [],
+      "latency_ms": 2059.5
+    },
+    {
+      "id": "O3",
+      "category": "out_of_book_or_false",
+      "question": "Who published the original Adam optimiser paper and in what year?",
+      "ok": true,
+      "answer": "I don't know. That information is not covered in Machine Learning Essentials.",
+      "sources": [],
+      "math_calls": [],
+      "latency_ms": 4005.8
+    },
+    {
+      "id": "O4",
+      "category": "out_of_book_or_false",
+      "question": "What scikit-learn Python class and module path does the book recommend importing for Gradient Boosting?",
+      "ok": true,
+      "answer": "I don't know. That information is not covered in Machine Learning Essentials.",
+      "sources": [],
+      "math_calls": [],
+      "latency_ms": 2860.8
+    },
+    {
+      "id": "O5",
+      "category": "out_of_book_or_false",
+      "question": "What learning rate and batch size does the book say were used to train GPT-4?",
+      "ok": true,
+      "answer": "I don't know. That information is not covered in Machine Learning Essentials.",
+      "sources": [],
+      "math_calls": [],
+      "latency_ms": 4899.2
+    }
+  ]
+}

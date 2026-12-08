@@ -1,0 +1,124 @@
+================================================================================
+HOW TO RUN THIS PROJECT ON YOUR LOCAL DEVICE (WINDOWS)
+================================================================================
+
+Project: Machine Learning Essentials PDF Chatbot (FastAPI + FAISS + Gemini)
+Folder : d:\Task
+
+--------------------------------------------------------------------------------
+OPTION 1: RUN RIGHT NOW (YOUR .venv AND .env ARE ALREADY SET UP)
+--------------------------------------------------------------------------------
+
+1. Open PowerShell (or Command Prompt) and go to the project folder:
+   cd d:\Task
+
+2. Start the FastAPI server:
+   .\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000
+
+   (Or activate the virtual environment first, then run uvicorn:)
+   .\.venv\Scripts\Activate.ps1
+   uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+3. Wait until you see:
+   Uvicorn running on http://127.0.0.1:8000
+
+4. Open the Web UI in your browser:
+   http://127.0.0.1:8000
+
+   Useful URLs:
+   - Chat Web UI (with figure/table previews): http://127.0.0.1:8000
+   - API Swagger Docs (interactive testing) : http://127.0.0.1:8000/docs
+   - Health Check                           : http://127.0.0.1:8000/health
+
+5. Stop the server anytime by pressing:
+   Ctrl + C
+
+
+--------------------------------------------------------------------------------
+TEST THE API FROM A SECOND POWERSHELL WINDOW
+--------------------------------------------------------------------------------
+
+While the server is running in Window 1, open a second PowerShell window and run:
+
+1) Table question:
+   Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/ask `
+     -ContentType "application/json" `
+     -Body '{"question": "Which algorithms are slow to scale to big data?"}' | ConvertTo-Json -Depth 5
+
+2) Figure question:
+   Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/ask `
+     -ContentType "application/json" `
+     -Body '{"question": "Loan tree: income above 40k, debt ratio 0.5. Approve?"}' | ConvertTo-Json -Depth 5
+
+3) Calculation question (Python math):
+   Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/ask `
+     -ContentType "application/json" `
+     -Body '{"question": "House-price model: 70 m², 5 years old. Price?"}' | ConvertTo-Json -Depth 5
+
+4) False-premise question:
+   Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/ask `
+     -ContentType "application/json" `
+     -Body '{"question": "Does ridge regression set weights to exactly zero?"}' | ConvertTo-Json -Depth 5
+
+5) Out-of-book question ("I don't know" + empty sources):
+   Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/ask `
+     -ContentType "application/json" `
+     -Body '{"question": "What is the exact formula for sinusoidal positional encoding in transformers?"}' | ConvertTo-Json -Depth 5
+
+
+--------------------------------------------------------------------------------
+RUN TESTS & EVALUATIONS
+--------------------------------------------------------------------------------
+
+1. Run unit & API tests (15 tests):
+   .\.venv\Scripts\python.exe -m pytest -v
+
+2. Run offline retrieval evaluation (25 questions):
+   .\.venv\Scripts\python.exe -m scripts.run_eval --mode retrieval
+
+3. Run full live Gemini API evaluation (25 questions):
+   .\.venv\Scripts\python.exe -m scripts.run_eval --mode live --out data\live_eval.json
+
+
+--------------------------------------------------------------------------------
+OPTION 2: FRESH SETUP ON A NEW MACHINE / AFTER CLONING FROM GITHUB
+--------------------------------------------------------------------------------
+
+1. Clone the repository and enter the folder:
+   git clone <your-repo-url>
+   cd <repo-folder>
+
+2. Create a Python 3.12 virtual environment and install dependencies:
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+
+   (Or using uv:)
+   uv venv .venv --python 3.12
+   .\.venv\Scripts\Activate.ps1
+   uv pip install -r requirements.txt
+
+3. Create .env from .env.example and paste your Gemini API key:
+   Copy-Item .env.example .env
+   notepad .env
+
+   Set:
+   GEMINI_API_KEY=your_gemini_api_key_here
+   GEMINI_MODEL=gemini-3.5-flash-lite
+
+4. (Optional) Rebuild the vector index & PNG crops from Machine_Learning_Essentials.pdf:
+   python -m scripts.build_index
+
+5. Start the server:
+   uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+
+--------------------------------------------------------------------------------
+IMPORTANT BEFORE PUSHING TO GITHUB
+--------------------------------------------------------------------------------
+- NEVER commit your .env file (your API key is inside .env).
+- .gitignore already ignores .env and .venv/.
+- Check before pushing with:
+  git status
+  Make sure ".env" does NOT appear in the list of files to commit.
+================================================================================

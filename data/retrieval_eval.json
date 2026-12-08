@@ -1,0 +1,430 @@
+{
+  "mode": "retrieval",
+  "passed": 25,
+  "total": 25,
+  "details": [
+    {
+      "id": "T1",
+      "category": "text",
+      "ok": true,
+      "top_hit_pages": [
+        8,
+        26,
+        24,
+        27,
+        24,
+        13
+      ],
+      "top_hit_labels": [],
+      "top_score": 0.7913
+    },
+    {
+      "id": "T2",
+      "category": "text",
+      "ok": true,
+      "top_hit_pages": [
+        24,
+        24,
+        28,
+        32,
+        18,
+        28
+      ],
+      "top_hit_labels": [],
+      "top_score": 0.7861
+    },
+    {
+      "id": "T3",
+      "category": "text",
+      "ok": true,
+      "top_hit_pages": [
+        30,
+        29,
+        31,
+        30,
+        45,
+        29
+      ],
+      "top_hit_labels": [],
+      "top_score": 0.8855
+    },
+    {
+      "id": "T4",
+      "category": "text",
+      "ok": true,
+      "top_hit_pages": [
+        38,
+        38,
+        39,
+        32,
+        9,
+        37
+      ],
+      "top_hit_labels": [
+        "Figure 8.1.1"
+      ],
+      "top_score": 0.7771
+    },
+    {
+      "id": "T5",
+      "category": "text",
+      "ok": true,
+      "top_hit_pages": [
+        43,
+        43,
+        46,
+        43,
+        32,
+        44
+      ],
+      "top_hit_labels": [
+        "Figure 9.1.1"
+      ],
+      "top_score": 0.7461
+    },
+    {
+      "id": "TB1",
+      "category": "table",
+      "ok": true,
+      "top_hit_pages": [
+        47,
+        13,
+        5,
+        13,
+        32,
+        46
+      ],
+      "top_hit_labels": [
+        "Table A.1.1",
+        "Table 2.3.1"
+      ],
+      "top_score": 0.7188
+    },
+    {
+      "id": "TB2",
+      "category": "table",
+      "ok": true,
+      "top_hit_pages": [
+        18,
+        19,
+        18,
+        19,
+        15,
+        17
+      ],
+      "top_hit_labels": [
+        "Table 3.5.1"
+      ],
+      "top_score": 0.8322
+    },
+    {
+      "id": "TB3",
+      "category": "table",
+      "ok": true,
+      "top_hit_pages": [
+        30,
+        10,
+        6,
+        30,
+        45,
+        5
+      ],
+      "top_hit_labels": [
+        "Table 6.1.1"
+      ],
+      "top_score": 0.7557
+    },
+    {
+      "id": "TB4",
+      "category": "table",
+      "ok": true,
+      "top_hit_pages": [
+        28,
+        27,
+        48,
+        14,
+        7,
+        23
+      ],
+      "top_hit_labels": [
+        "Table 5.5.1"
+      ],
+      "top_score": 0.7918
+    },
+    {
+      "id": "TB5",
+      "category": "table",
+      "ok": true,
+      "top_hit_pages": [
+        35,
+        37,
+        35,
+        34,
+        33,
+        37
+      ],
+      "top_hit_labels": [
+        "Table 7.2.1"
+      ],
+      "top_score": 0.8324
+    },
+    {
+      "id": "F1",
+      "category": "figure",
+      "ok": true,
+      "top_hit_pages": [
+        33,
+        33,
+        34,
+        21,
+        34,
+        19
+      ],
+      "top_hit_labels": [
+        "Figure 7.1.1",
+        "Figure 7.1.2"
+      ],
+      "top_score": 0.8057
+    },
+    {
+      "id": "F2",
+      "category": "figure",
+      "ok": true,
+      "top_hit_pages": [
+        16,
+        15,
+        15,
+        16,
+        21,
+        16
+      ],
+      "top_hit_labels": [
+        "Figure 3.2.1",
+        "Figure 4.1.1"
+      ],
+      "top_score": 0.7465
+    },
+    {
+      "id": "F3",
+      "category": "figure",
+      "ok": true,
+      "top_hit_pages": [
+        27,
+        26,
+        18,
+        28,
+        25,
+        26
+      ],
+      "top_hit_labels": [
+        "Figure 5.3.1",
+        "Table 5.3.1",
+        "Table 5.3.2"
+      ],
+      "top_score": 0.8118
+    },
+    {
+      "id": "F4",
+      "category": "figure",
+      "ok": true,
+      "top_hit_pages": [
+        39,
+        38,
+        38,
+        38,
+        40,
+        41
+      ],
+      "top_hit_labels": [
+        "Figure 8.1.1"
+      ],
+      "top_score": 0.7849
+    },
+    {
+      "id": "F5",
+      "category": "figure",
+      "ok": true,
+      "top_hit_pages": [
+        45,
+        45,
+        46,
+        45,
+        46,
+        17
+      ],
+      "top_hit_labels": [
+        "Figure 9.3.1",
+        "Table 9.3.1",
+        "Figure 3.3.1"
+      ],
+      "top_score": 0.7576
+    },
+    {
+      "id": "C1",
+      "category": "calculation",
+      "ok": true,
+      "top_hit_pages": [
+        19,
+        16,
+        6,
+        40,
+        21,
+        28
+      ],
+      "top_hit_labels": [
+        "Table 1.2.1"
+      ],
+      "top_score": 0.6834
+    },
+    {
+      "id": "C2",
+      "category": "calculation",
+      "ok": true,
+      "top_hit_pages": [
+        11,
+        14,
+        25,
+        25,
+        26,
+        26
+      ],
+      "top_hit_labels": [
+        "Table 5.3.1"
+      ],
+      "top_score": 0.7368
+    },
+    {
+      "id": "C3",
+      "category": "calculation",
+      "ok": true,
+      "top_hit_pages": [
+        28,
+        26,
+        26,
+        46,
+        11,
+        40
+      ],
+      "top_hit_labels": [
+        "Table 5.3.2"
+      ],
+      "top_score": 0.816
+    },
+    {
+      "id": "C4",
+      "category": "calculation",
+      "ok": true,
+      "top_hit_pages": [
+        20,
+        21,
+        20,
+        2,
+        14,
+        15
+      ],
+      "top_hit_labels": [
+        "Figure 4.1.1"
+      ],
+      "top_score": 0.7519
+    },
+    {
+      "id": "C5",
+      "category": "calculation",
+      "ok": true,
+      "top_hit_pages": [
+        16,
+        16,
+        15,
+        21,
+        15,
+        15
+      ],
+      "top_hit_labels": [
+        "Figure 3.2.1",
+        "Figure 4.1.1"
+      ],
+      "top_score": 0.7521
+    },
+    {
+      "id": "O1",
+      "category": "out_of_book_or_false",
+      "ok": true,
+      "top_hit_pages": [
+        18,
+        18,
+        17,
+        19,
+        18,
+        15
+      ],
+      "top_hit_labels": [
+        "Table 3.5.1"
+      ],
+      "top_score": 0.7395
+    },
+    {
+      "id": "O2",
+      "category": "out_of_book_or_false",
+      "ok": true,
+      "top_hit_pages": [
+        41,
+        9,
+        45,
+        13,
+        39,
+        10
+      ],
+      "top_hit_labels": [],
+      "top_score": 0.6542
+    },
+    {
+      "id": "O3",
+      "category": "out_of_book_or_false",
+      "ok": true,
+      "top_hit_pages": [
+        2,
+        13,
+        14,
+        2,
+        14,
+        13
+      ],
+      "top_hit_labels": [
+        "Figure 2.3.1"
+      ],
+      "top_score": 0.5085
+    },
+    {
+      "id": "O4",
+      "category": "out_of_book_or_false",
+      "ok": true,
+      "top_hit_pages": [
+        35,
+        2,
+        35,
+        10,
+        33,
+        13
+      ],
+      "top_hit_labels": [
+        "Table 7.2.1"
+      ],
+      "top_score": 0.6605
+    },
+    {
+      "id": "O5",
+      "category": "out_of_book_or_false",
+      "ok": true,
+      "top_hit_pages": [
+        13,
+        40,
+        41,
+        2,
+        2,
+        7
+      ],
+      "top_hit_labels": [],
+      "top_score": 0.6911
+    }
+  ]
+}

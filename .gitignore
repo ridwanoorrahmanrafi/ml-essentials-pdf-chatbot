@@ -1,0 +1,16 @@
+# Environment & secrets
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test / temp artifacts
+.pytest_cache/
+*.log

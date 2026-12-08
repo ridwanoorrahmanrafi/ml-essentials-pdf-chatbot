@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Essentials — Grounded PDF Chatbot</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-alt: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 14px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      overflow: hidden;
+    }
+    @media (max-width: 920px) {
+      .main { grid-template-columns: 1fr; grid-template-rows: 1fr 0.7fr; }
+    }
+    .chat-pane {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .samples {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(30, 41, 59, 0.6);
+    }
+    .sample-btn {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .sample-btn:hover {
+      border-color: var(--accent);
+      background: #2f3f58;
+    }
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      line-height: 1.5;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent-dark);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.error {
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+    .msg-meta {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--panel-alt);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+    }
+    .badge.math { color: var(--success); }
+    .input-bar {
+      padding: 14px 18px;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+    }
+    .input-bar input {
+      flex: 1;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .input-bar input:focus { border-color: var(--accent); }
+    .input-bar button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 0 20px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .input-bar button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .inspector-pane {
+      padding: 18px;
+      overflow-y: auto;
+      background: #131c2e;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .inspector-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0;
+    }
+    .source-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .source-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .source-snippet {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .source-img {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .empty-inspector {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Machine Learning Essentials — Grounded PDF Chatbot</h1>
+    </div>
+  </header>
+
+  <div class="main">
+    <section class="chat-pane">
+      <div class="samples">
+        <button class="sample-btn" data-q="Which algorithms are slow to scale to big data?">Table: Slow algorithms</button>
+        <button class="sample-btn" data-q="Loan tree: income above 40k, debt ratio 0.5. Approve?">Figure: Loan tree</button>
+        <button class="sample-btn" data-q="House-price model: 70 m², 5 years old. Price?">Math: House price</button>
+        <button class="sample-btn" data-q="Does ridge regression set weights to exactly zero?">False premise: Ridge</button>
+        <button class="sample-btn" data-q="What is the exact formula for sinusoidal positional encoding in transformers?">Out of book</button>
+      </div>
+
+      <div id="messages" class="messages">
+        <div class="msg bot">Ask any question about <strong>Machine_Learning_Essentials.pdf</strong> (48 pages). Every answer is grounded strictly in extracted text, tables, figures, and formulas—with exact arithmetic run in Python.</div>
+      </div>
+
+      <form id="chat-form" class="input-bar">
+        <input id="question-input" type="text" placeholder="Ask a question from the book..." autocomplete="off" />
+        <button id="send-btn" type="submit">Ask</button>
+      </form>
+    </section>
+
+    <aside class="inspector-pane">
+      <h2 class="inspector-title">Matched Sources &amp; Figure/Table Previews</h2>
+      <div id="inspector" class="empty-inspector">
+        Submit a question to inspect the exact textbook sections, PDF page numbers, matched figures/tables, and Python math tool calls.
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const messagesEl = document.getElementById('messages');
+    const inspectorEl = document.getElementById('inspector');
+    const formEl = document.getElementById('chat-form');
+    const inputEl = document.getElementById('question-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    function appendMessage(text, role, metaHtml = '') {
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      if (metaHtml) {
+        const meta = document.createElement('div');
+        meta.className = 'msg-meta';
+        meta.innerHTML = metaHtml;
+        div.appendChild(meta);
+      }
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
+    }
+
+    function renderInspector(sources, mathCalls) {
+      inspectorEl.innerHTML = '';
+      if (mathCalls && mathCalls.length > 0) {
+        const card = document.createElement('div');
+        card.className = 'source-card';
+        card.innerHTML = `<div class="source-card-header"><span>Python Math Execution</span><span class="badge math">deterministic</span></div>` +
+          mathCalls.map(m => `<div class="source-snippet"><code>${escapeHtml(m.expression)}</code> &rarr; <strong>${escapeHtml(String(m.result ?? m.error))}</strong></div>`).join('');
+        inspectorEl.appendChild(card);
+      }
+      if (!sources || sources.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-inspector';
+        empty.textContent = 'No textbook sources cited (empty sources list returned).';
+        inspectorEl.appendChild(empty);
+        return;
+      }
+      for (const s of sources) {
+        const card = document.createElement('div');
+        card.className = 'source-card';
+        const title = s.label ? `${s.label} — ${s.section}` : s.section;
+        let html = `
+          <div class="source-card-header">
+            <span>${escapeHtml(title)}</span>
+            <span class="badge">PDF p. ${s.page} · ${escapeHtml(s.type)}</span>
+          </div>
+        `;
+        if (s.image_url) {
+          html += `<img class="source-img" src="${escapeHtml(s.image_url)}" alt="${escapeHtml(s.label || s.section)}" />`;
+        }
+        if (s.snippet) {
+          html += `<div class="source-snippet">${escapeHtml(s.snippet)}</div>`;
+        }
+        card.innerHTML = html;
+        inspectorEl.appendChild(card);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    }
+
+    async function submitQuestion(q) {
+      const cleaned = q.trim();
+      if (!cleaned) return;
+      appendMessage(cleaned, 'user');
+      inputEl.value = '';
+      sendBtn.disabled = true;
+      const pending = appendMessage('Searching book and reasoning…', 'bot');
+
+      try {
+        const res = await fetch('/api/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: cleaned }),
+        });
+        const data = await res.json();
+        pending.remove();
+
+        if (!res.ok) {
+          const msg = Array.isArray(data.detail) ? data.detail.map(d => d.msg).join('; ') : (data.detail || 'Request failed');
+          appendMessage(`Error (${res.status}): ${msg}`, 'bot error');
+          return;
+        }
+
+        const badges = (data.sources || []).map(s => {
+          const lbl = s.label ? `${s.label}, ` : '';
+          return `<span class="badge">${escapeHtml(lbl)}p.${s.page} (${escapeHtml(s.type)})</span>`;
+        });
+        if (data.math_calls && data.math_calls.length > 0) {
+          badges.push(`<span class="badge math">Python math ×${data.math_calls.length}</span>`);
+        }
+        badges.push(`<span>${data.latency_ms} ms</span>`);
+        appendMessage(data.answer, 'bot', badges.join(''));
+        renderInspector(data.sources, data.math_calls);
+      } catch (err) {
+        pending.remove();
+        appendMessage(`Network error: ${err.message}`, 'bot error');
+      } finally {
+        sendBtn.disabled = false;
+        inputEl.focus();
+      }
+    }
+
+    formEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitQuestion(inputEl.value);
+    });
+
+    document.querySelectorAll('.sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => submitQuestion(btn.dataset.q));
+    });
+  </script>
+</body>
+</html>

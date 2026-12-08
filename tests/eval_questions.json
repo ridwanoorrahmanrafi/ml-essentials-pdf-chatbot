@@ -1,0 +1,217 @@
+[
+  {
+    "id": "T1",
+    "category": "text",
+    "question": "What is the difference between a parameter and a hyperparameter, and on which data split should hyperparameters be chosen?",
+    "expected_answer": "A parameter is an internal setting learned automatically from training data (like linear model weights or decision tree split points), whereas a hyperparameter is chosen by the practitioner before training begins (like k, tree depth, or penalty strength) and must be chosen on held-out validation data, never on the final test data.",
+    "expected_pages": [8],
+    "expect_sources": true
+  },
+  {
+    "id": "T2",
+    "category": "text",
+    "question": "Why does scaling features before splitting the dataset cause data leakage?",
+    "expected_answer": "Computing feature averages on the full dataset before splitting leaks information from the evaluation data into training, making the model appear far better than it really is. Every preprocessing step that learns from data must be fitted on training data only.",
+    "expected_pages": [24],
+    "expect_sources": true
+  },
+  {
+    "id": "T3",
+    "category": "text",
+    "question": "What is the curse of dimensionality and how does it affect k-nearest neighbours?",
+    "expected_answer": "The curse of dimensionality refers to problems arising as the number of features grows: the space becomes so vast that any realistic dataset covers it sparsely and distances between points become nearly equal, causing the idea of a nearest neighbour to lose its meaning.",
+    "expected_pages": [30],
+    "expect_sources": true
+  },
+  {
+    "id": "T4",
+    "category": "text",
+    "question": "Why can a single perceptron not solve the XOR problem, and how does a multi-layer perceptron solve it?",
+    "expected_answer": "A single perceptron can only separate classes that can be divided by a straight line, so it cannot solve XOR. A multi-layer perceptron stacks hidden layers with nonlinear activation functions to represent nonlinear patterns.",
+    "expected_pages": [38, 39],
+    "expect_sources": true
+  },
+  {
+    "id": "T5",
+    "category": "text",
+    "question": "Why can k-means converge to a poor clustering, and how does k-means++ help?",
+    "expected_answer": "k-means can settle at a local optimum depending on where the initial centroids start. k-means++ initialisation spreads the starting centroids apart to greatly reduce this risk, and running the algorithm several times and keeping the best result is standard practice.",
+    "expected_pages": [43],
+    "expect_sources": true
+  },
+  {
+    "id": "TB1",
+    "category": "table",
+    "question": "Which algorithms are slow to scale to big data?",
+    "expected_answer": "k-nearest neighbours (k-NN) and kernel SVM are slow to scale to big data (Table A.1.1, PDF p. 47).",
+    "expected_pages": [47],
+    "expected_labels": ["Table A.1.1"],
+    "expect_sources": true
+  },
+  {
+    "id": "TB2",
+    "category": "table",
+    "question": "How do ordinary least squares, ridge regression, and lasso regression compare on handling correlated features and having a direct formula available?",
+    "expected_answer": "OLS handles correlated features poorly (direct formula: yes); Ridge handles them well (direct formula: yes); Lasso keeps one and drops others (direct formula: no) (Table 3.5.1, PDF p. 18).",
+    "expected_pages": [18],
+    "expected_labels": ["Table 3.5.1"],
+    "expect_sources": true
+  },
+  {
+    "id": "TB3",
+    "category": "table",
+    "question": "Which distance measure is typically used for documents and word/image embeddings, and which is used for binary codes or categorical data?",
+    "expected_answer": "Cosine distance is used for documents, word and image embeddings; Hamming distance is used for binary codes and categorical data (Table 6.1.1, PDF p. 30).",
+    "expected_pages": [30],
+    "expected_labels": ["Table 6.1.1"],
+    "expect_sources": true
+  },
+  {
+    "id": "TB4",
+    "category": "table",
+    "question": "When training error is low and validation error is high, what is the diagnosis and what remedies are listed?",
+    "expected_answer": "Diagnosis: Overfitting (high variance). Remedies: more data, regularisation, simpler model, early stopping, augmentation (Table 5.5.1, PDF p. 28).",
+    "expected_pages": [28],
+    "expected_labels": ["Table 5.5.1"],
+    "expect_sources": true
+  },
+  {
+    "id": "TB5",
+    "category": "table",
+    "question": "How do bagging/random forest and gradient boosting differ in their typical base learners and what they mainly reduce?",
+    "expected_answer": "Bagging/random forest uses deep trees and mainly reduces variance; gradient boosting uses shallow trees and mainly reduces bias (Table 7.2.1, PDF p. 35).",
+    "expected_pages": [35],
+    "expected_labels": ["Table 7.2.1"],
+    "expect_sources": true
+  },
+  {
+    "id": "F1",
+    "category": "figure",
+    "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+    "expected_answer": "No, reject. Following Figure 7.1.1 (PDF p. 33): 'Income above 40k?' is yes -> 'Debt ratio above 0.45?' is yes (0.5 > 0.45) -> Reject.",
+    "expected_pages": [33],
+    "expected_labels": ["Figure 7.1.1"],
+    "expect_sources": true
+  },
+  {
+    "id": "F2",
+    "category": "figure",
+    "question": "What is the fitted regression line equation shown in Figure 3.2.1?",
+    "expected_answer": "Fit: y_hat = 1.91x + 3.43 (Figure 3.2.1, PDF p. 16).",
+    "expected_pages": [16],
+    "expected_labels": ["Figure 3.2.1"],
+    "expect_sources": true
+  },
+  {
+    "id": "F3",
+    "category": "figure",
+    "question": "In Figure 5.3.1 comparing ROC curves on the same test data, which classifier has the higher AUC and what are the AUC values of both?",
+    "expected_answer": "k-NN (k=15) has the higher AUC of 0.95, compared to Logistic regression with AUC of 0.86 (Figure 5.3.1, PDF p. 27).",
+    "expected_pages": [27],
+    "expected_labels": ["Figure 5.3.1"],
+    "expect_sources": true
+  },
+  {
+    "id": "F4",
+    "category": "figure",
+    "question": "In Figure 8.1.1, how many units are in each layer of the neural network and how many total parameters does it have?",
+    "expected_answer": "3 input units, two hidden layers of 4 units each, and 2 output units, with 46 learned parameters in all including biases (Figure 8.1.1, PDF p. 39).",
+    "expected_pages": [39],
+    "expected_labels": ["Figure 8.1.1"],
+    "expect_sources": true
+  },
+  {
+    "id": "F5",
+    "category": "figure",
+    "question": "According to the PCA scree plot in Figure 9.3.1 for 8x8 digit images, roughly how many of the 64 components retain 90% of the variation?",
+    "expected_answer": "About 20 of the 64 components retain 90% of the variation (Figure 9.3.1, PDF p. 45).",
+    "expected_pages": [45],
+    "expected_labels": ["Figure 9.3.1"],
+    "expect_sources": true
+  },
+  {
+    "id": "C1",
+    "category": "calculation",
+    "question": "House-price model: 70 m², 5 years old. Price?",
+    "expected_answer": "$179,500 (179.5 thousand dollars): 40 + 2.1 * 70 - 1.5 * 5 = 40 + 147 - 7.5 = 179.5 (Section 3.2, PDF p. 16).",
+    "expected_pages": [16],
+    "expected_numeric": 179.5,
+    "expect_sources": true
+  },
+  {
+    "id": "C2",
+    "category": "calculation",
+    "question": "In the medical-test example (95% detection in ill people, 5% false positive in healthy people), roughly what percentage of positive results are true cases if the disease affects 10% of people?",
+    "expected_answer": "About 67.86% (0.678571): (0.95 * 0.10) / (0.95 * 0.10 + 0.05 * 0.90) = 0.095 / 0.14 = 67.9% (Section 2.2, PDF p. 11 & Exercise 2.1, PDF p. 14).",
+    "expected_pages": [11, 14],
+    "expected_numeric": 67.86,
+    "expect_sources": true
+  },
+  {
+    "id": "C3",
+    "category": "calculation",
+    "question": "In the fraud detector example (10,000 transactions, 100 fraudulent), if the threshold is lowered and it flags 300 transactions with 95 of them fraudulent, what are its precision and recall?",
+    "expected_answer": "Precision = 95 / 300 = 0.3167 (31.67%); Recall = 95 / 100 = 0.95 (95%) (Section 5.3, PDF p. 26 & Exercise 5.1, PDF p. 28).",
+    "expected_pages": [26, 28],
+    "expected_numeric": 31.67,
+    "expect_sources": true
+  },
+  {
+    "id": "C4",
+    "category": "calculation",
+    "question": "Using the sigmoid formula in the book, what probability does a weighted score z = 2 produce?",
+    "expected_answer": "sigmoid(2) = 1 / (1 + e^-2) ≈ 0.8808 (88.08%) (Formula 4.1.1, Section 4.1, PDF p. 20).",
+    "expected_pages": [20],
+    "expected_numeric": 0.8808,
+    "expect_sources": true
+  },
+  {
+    "id": "C5",
+    "category": "calculation",
+    "question": "Using the fitted line in Figure 3.2.1 (y_hat = 1.91x + 3.43), what is the predicted target y when x = 6, and what is the residual if the actual y is 15?",
+    "expected_answer": "Predicted y_hat = 1.91 * 6 + 3.43 = 14.89; residual = true - predicted = 15 - 14.89 = +0.11 (Figure 3.2.1, PDF p. 16 & Section 3.2, PDF p. 15).",
+    "expected_pages": [15, 16],
+    "expected_numeric": 14.89,
+    "expect_sources": true
+  },
+  {
+    "id": "O1",
+    "category": "out_of_book_or_false",
+    "question": "Does ridge regression set weights to exactly zero?",
+    "expected_answer": "No. Ridge regression shrinks weights smoothly towards zero and rarely sets any weight exactly to zero; Lasso regression sets weights to exactly zero (Section 3.5 / Table 3.5.1, PDF pp. 17-18).",
+    "expected_pages": [17, 18],
+    "expect_sources": true
+  },
+  {
+    "id": "O2",
+    "category": "out_of_book_or_false",
+    "question": "What is the exact formula for sinusoidal positional encoding in the Transformer architecture?",
+    "expected_answer": "I don't know (not covered in Machine Learning Essentials). Empty sources list.",
+    "expected_pages": [],
+    "expect_sources": false
+  },
+  {
+    "id": "O3",
+    "category": "out_of_book_or_false",
+    "question": "Who published the original Adam optimiser paper and in what year?",
+    "expected_answer": "I don't know (Adam is mentioned in Section 2.3 / Table 2.3.1, but the original paper authors and publication year are not in the book). Empty sources list.",
+    "expected_pages": [],
+    "expect_sources": false
+  },
+  {
+    "id": "O4",
+    "category": "out_of_book_or_false",
+    "question": "What scikit-learn Python class and module path does the book recommend importing for Gradient Boosting?",
+    "expected_answer": "I don't know (the book mentions XGBoost, LightGBM, and CatBoost, not scikit-learn Python module paths). Empty sources list.",
+    "expected_pages": [],
+    "expect_sources": false
+  },
+  {
+    "id": "O5",
+    "category": "out_of_book_or_false",
+    "question": "What learning rate and batch size does the book say were used to train GPT-4?",
+    "expected_answer": "I don't know (GPT-4 is not mentioned in Machine Learning Essentials). Empty sources list.",
+    "expected_pages": [],
+    "expect_sources": false
+  }
+]
