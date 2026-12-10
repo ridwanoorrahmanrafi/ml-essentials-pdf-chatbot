@@ -1,4 +1,5 @@
 from pathlib import Path
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -18,7 +19,7 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
     gemini_fallback_models: tuple[str, ...] = ("gemini-3.6-flash", "gemini-3.8-flash")
 
-    pdf_path: Path = BASE_DIR / "Machine_Learning_Essentials.pdf"
+    pdf_path: Path = BASE_DIR / "source" / "Machine_Learning_Essentials.pdf"
     data_dir: Path = BASE_DIR / "data"
     assets_dir: Path = BASE_DIR / "data" / "assets"
     chunks_path: Path = BASE_DIR / "data" / "extracted_chunks.json"
@@ -29,6 +30,22 @@ class Settings(BaseSettings):
     top_k: int = 6
     max_prose_chunk_chars: int = 1200
     chunk_overlap_chars: int = 150
+
+    @model_validator(mode="after")
+    def resolve_pdf_location(self) -> "Settings":
+        """Resolve relative PDF paths against BASE_DIR and fallback between root and source/."""
+        if self.pdf_path.exists():
+            return self
+        candidates = [
+            BASE_DIR / self.pdf_path,
+            BASE_DIR / "source" / self.pdf_path.name,
+            BASE_DIR / self.pdf_path.name,
+        ]
+        for candidate in candidates:
+            if candidate.exists():
+                self.pdf_path = candidate
+                break
+        return self
 
 
 settings = Settings()

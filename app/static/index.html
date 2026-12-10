@@ -3,311 +3,688 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ML Essentials — Grounded PDF Chatbot</title>
+  <title>Machine Learning Essentials — PDF Chatbot</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-alt: #273449;
-      --border: #334155;
-      --text: #f1f5f9;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-elevated: #1a2335;
+      --surface-soft: #151e30;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --success: #34d399;
-      --warn: #fbbf24;
-      --danger: #f87171;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-strong: #0284c7;
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.12);
+      --shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
     }
+
     * { box-sizing: border-box; }
-    body {
+
+    html, body {
+      height: 100%;
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(129, 140, 248, 0.07), transparent 34%),
+        var(--bg);
       color: var(--text);
-      height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
       display: flex;
       flex-direction: column;
-    }
-    header {
-      padding: 14px 24px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-    .main {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
       overflow: hidden;
     }
-    @media (max-width: 920px) {
-      .main { grid-template-columns: 1fr; grid-template-rows: 1fr 0.7fr; }
+
+    /* Header */
+    header {
+      height: 60px;
+      padding: 0 24px;
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
     }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 18px;
+      height: 18px;
+      color: #fff;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .clear-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .clear-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    /* Main Split Layout */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+      overflow: hidden;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1.15fr 0.85fr;
+      }
+    }
+
+    /* Chat Pane */
     .chat-pane {
       display: flex;
       flex-direction: column;
       border-right: 1px solid var(--border);
       overflow: hidden;
+      background: rgba(11, 17, 32, 0.45);
     }
-    .samples {
-      padding: 10px 18px;
+
+    .quick-prompts {
+      padding: 12px 20px;
       border-bottom: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.55);
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      background: rgba(30, 41, 59, 0.6);
+      align-items: center;
     }
-    .sample-btn {
-      background: var(--panel-alt);
-      color: var(--text);
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
+      border-radius: 999px;
+      padding: 5px 12px 5px 7px;
       font-size: 0.78rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s, color 0.15s;
     }
-    .sample-btn:hover {
+
+    .chip:hover {
       border-color: var(--accent);
-      background: #2f3f58;
+      background: #223049;
+      color: var(--text);
+      transform: translateY(-1px);
     }
+
+    .chip-tag {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .tag-table { background: var(--indigo-soft); color: var(--indigo); }
+    .tag-figure { background: var(--accent-soft); color: var(--accent); }
+    .tag-math { background: var(--emerald-soft); color: var(--emerald); }
+    .tag-false { background: var(--amber-soft); color: var(--amber); }
+    .tag-oob { background: var(--rose-soft); color: var(--rose); }
+
+    /* Messages */
     .messages {
       flex: 1;
       overflow-y: auto;
-      padding: 18px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
+      scroll-behavior: smooth;
     }
+
+    .messages::-webkit-scrollbar,
+    .inspector-body::-webkit-scrollbar {
+      width: 7px;
+    }
+    .messages::-webkit-scrollbar-thumb,
+    .inspector-body::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      animation: fadeSlide 0.18s ease-out;
+    }
+
+    .msg-row.user { align-items: flex-end; }
+    .msg-row.bot { align-items: flex-start; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .msg {
-      max-width: 88%;
-      padding: 12px 15px;
-      border-radius: 12px;
-      line-height: 1.5;
+      max-width: 85%;
+      padding: 13px 16px;
+      border-radius: 16px;
       font-size: 0.92rem;
-      white-space: pre-wrap;
+      line-height: 1.58;
+      word-wrap: break-word;
     }
-    .msg.user {
-      align-self: flex-end;
-      background: var(--accent-dark);
+
+    .msg-row.user .msg {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #fff;
       border-bottom-right-radius: 4px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.24);
     }
-    .msg.bot {
-      align-self: flex-start;
-      background: var(--panel);
+
+    .msg-row.bot .msg {
+      background: var(--surface);
       border: 1px solid var(--border);
+      color: var(--text);
       border-bottom-left-radius: 4px;
+      box-shadow: 0 4px 16px rgba(2, 6, 23, 0.28);
     }
-    .msg.error {
-      border-color: var(--danger);
-      color: #fecaca;
+
+    .msg-row.bot .msg.error {
+      border-color: rgba(251, 113, 133, 0.5);
+      background: rgba(136, 19, 55, 0.22);
+      color: #fecdd3;
     }
-    .msg-meta {
-      margin-top: 8px;
-      padding-top: 8px;
+
+    .msg p { margin: 0 0 8px 0; }
+    .msg p:last-child { margin-bottom: 0; }
+    .msg ul, .msg ol { margin: 6px 0; padding-left: 20px; }
+    .msg li { margin: 3px 0; }
+    .msg code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+
+    .msg-footer {
+      margin-top: 10px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
-      font-size: 0.76rem;
-      color: var(--muted);
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       align-items: center;
     }
-    .badge {
+
+    .cite-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--panel-alt);
-      color: var(--accent);
-      border: 1px solid var(--border);
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
       font-size: 0.74rem;
-    }
-    .badge.math { color: var(--success); }
-    .input-bar {
-      padding: 14px 18px;
-      background: var(--panel);
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 10px;
-    }
-    .input-bar input {
-      flex: 1;
-      background: var(--bg);
-      color: var(--text);
+      font-weight: 500;
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
+      color: var(--accent);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .cite-pill:hover {
+      border-color: var(--accent);
+      background: #223049;
+    }
+
+    .cite-pill.math {
+      color: var(--emerald);
+      border-color: rgba(52, 211, 153, 0.28);
+      cursor: default;
+    }
+
+    .latency-tag {
+      margin-left: auto;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Typing dots */
+    .typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 2px;
+    }
+    .typing span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.35;
+      animation: bounce 1.1s infinite ease-in-out;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.18s; }
+    .typing span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.8); opacity: 0.35; }
+      40% { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* Composer */
+    .composer-wrap {
+      padding: 14px 20px 18px;
+      background: rgba(17, 24, 39, 0.85);
+      border-top: 1px solid var(--border);
+    }
+
+    .composer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 6px 6px 6px 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .composer:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+
+    .composer input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
       font-size: 0.94rem;
       outline: none;
+      padding: 8px 0;
     }
-    .input-bar input:focus { border-color: var(--accent); }
-    .input-bar button {
-      background: var(--accent);
-      color: #0f172a;
+
+    .composer input::placeholder { color: var(--muted); }
+
+    .send-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #082f49;
       border: none;
       border-radius: 10px;
-      padding: 0 20px;
+      padding: 9px 18px;
       font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
-      font-size: 0.92rem;
+      transition: filter 0.15s, transform 0.1s;
     }
-    .input-bar button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .send-btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .send-btn:active:not(:disabled) { transform: scale(0.98); }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Inspector Pane */
     .inspector-pane {
-      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      background: rgba(15, 23, 42, 0.72);
+      overflow: hidden;
+    }
+
+    .inspector-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .inspector-title {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .inspector-count {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .inspector-body {
+      flex: 1;
       overflow-y: auto;
-      background: #131c2e;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
-    .inspector-title {
-      font-size: 0.86rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+
+    .empty-state {
+      margin: auto 0;
+      text-align: center;
+      padding: 28px 18px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
       color: var(--muted);
-      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.6;
     }
+
     .source-card {
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.25);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .source-card.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+
+    .source-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .source-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .source-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .type-badge {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .type-figure { background: var(--accent-soft); color: var(--accent); }
+    .type-table { background: var(--indigo-soft); color: var(--indigo); }
+    .type-formula { background: var(--emerald-soft); color: var(--emerald); }
+    .type-text { background: rgba(148, 163, 184, 0.14); color: var(--text-secondary); }
+
+    .page-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .img-frame {
+      position: relative;
+      background: #ffffff;
       border-radius: 10px;
-      padding: 12px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .img-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .img-zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .source-snippet {
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.5;
+      background: var(--surface-soft);
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .math-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+    }
+
+    .math-expr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .math-res {
+      font-weight: 700;
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 920px;
+      max-height: 90vh;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .source-card-header {
+    .lightbox-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
+      color: #0f172a;
+      font-size: 0.88rem;
       font-weight: 600;
     }
-    .source-snippet {
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.45;
+    .lightbox-close {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 11px;
+      cursor: pointer;
+      font-weight: 600;
     }
-    .source-img {
-      width: 100%;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #fff;
-    }
-    .empty-inspector {
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.5;
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
     }
   </style>
 </head>
 <body>
   <header>
-    <div>
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+      </div>
       <h1>Machine Learning Essentials — Grounded PDF Chatbot</h1>
     </div>
+    <button id="clear-btn" class="clear-btn" type="button">Clear chat</button>
   </header>
 
-  <div class="main">
+  <main class="workspace">
     <section class="chat-pane">
-      <div class="samples">
-        <button class="sample-btn" data-q="Which algorithms are slow to scale to big data?">Table: Slow algorithms</button>
-        <button class="sample-btn" data-q="Loan tree: income above 40k, debt ratio 0.5. Approve?">Figure: Loan tree</button>
-        <button class="sample-btn" data-q="House-price model: 70 m², 5 years old. Price?">Math: House price</button>
-        <button class="sample-btn" data-q="Does ridge regression set weights to exactly zero?">False premise: Ridge</button>
-        <button class="sample-btn" data-q="What is the exact formula for sinusoidal positional encoding in transformers?">Out of book</button>
+      <div class="quick-prompts">
+        <button class="chip" data-q="Which algorithms are slow to scale to big data?">
+          <span class="chip-tag tag-table">Table</span> Slow algorithms
+        </button>
+        <button class="chip" data-q="Loan tree: income above 40k, debt ratio 0.5. Approve?">
+          <span class="chip-tag tag-figure">Figure</span> Loan tree
+        </button>
+        <button class="chip" data-q="House-price model: 70 m², 5 years old. Price?">
+          <span class="chip-tag tag-math">Math</span> House price
+        </button>
+        <button class="chip" data-q="Does ridge regression set weights to exactly zero?">
+          <span class="chip-tag tag-false">Verify</span> Ridge zeros
+        </button>
+        <button class="chip" data-q="What is the exact formula for sinusoidal positional encoding in transformers?">
+          <span class="chip-tag tag-oob">Out of book</span> Positional encoding
+        </button>
       </div>
 
       <div id="messages" class="messages">
-        <div class="msg bot">Ask any question about <strong>Machine_Learning_Essentials.pdf</strong> (48 pages). Every answer is grounded strictly in extracted text, tables, figures, and formulas—with exact arithmetic run in Python.</div>
+        <div class="msg-row bot">
+          <div class="msg">
+            <p>Ask any question about <strong>Machine Learning Essentials</strong> (48 pages). Answers are grounded strictly in the textbook's prose, 15 tables, 18 figures, and formulas—with calculations verified in Python.</p>
+          </div>
+        </div>
       </div>
 
-      <form id="chat-form" class="input-bar">
-        <input id="question-input" type="text" placeholder="Ask a question from the book..." autocomplete="off" />
-        <button id="send-btn" type="submit">Ask</button>
-      </form>
+      <div class="composer-wrap">
+        <form id="chat-form" class="composer">
+          <input id="question-input" type="text" placeholder="Ask a question from the book..." autocomplete="off" />
+          <button id="send-btn" class="send-btn" type="submit">Ask</button>
+        </form>
+      </div>
     </section>
 
     <aside class="inspector-pane">
-      <h2 class="inspector-title">Matched Sources &amp; Figure/Table Previews</h2>
-      <div id="inspector" class="empty-inspector">
-        Submit a question to inspect the exact textbook sections, PDF page numbers, matched figures/tables, and Python math tool calls.
+      <div class="inspector-header">
+        <h2 class="inspector-title">Matched Sources &amp; Previews</h2>
+        <span id="inspector-count" class="inspector-count"></span>
+      </div>
+      <div id="inspector-body" class="inspector-body">
+        <div class="empty-state">
+          Ask a question or click one of the prompt chips to view the exact textbook section, PDF page number, cropped figure/table preview, and Python math execution trace.
+        </div>
       </div>
     </aside>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-title">Preview</span>
+        <button id="lightbox-close" class="lightbox-close" type="button">Close</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Preview" />
+    </div>
   </div>
 
   <script>
     const messagesEl = document.getElementById('messages');
-    const inspectorEl = document.getElementById('inspector');
+    const inspectorBodyEl = document.getElementById('inspector-body');
+    const inspectorCountEl = document.getElementById('inspector-count');
     const formEl = document.getElementById('chat-form');
     const inputEl = document.getElementById('question-input');
     const sendBtn = document.getElementById('send-btn');
-
-    function appendMessage(text, role, metaHtml = '') {
-      const div = document.createElement('div');
-      div.className = `msg ${role}`;
-      div.textContent = text;
-      if (metaHtml) {
-        const meta = document.createElement('div');
-        meta.className = 'msg-meta';
-        meta.innerHTML = metaHtml;
-        div.appendChild(meta);
-      }
-      messagesEl.appendChild(div);
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-      return div;
-    }
-
-    function renderInspector(sources, mathCalls) {
-      inspectorEl.innerHTML = '';
-      if (mathCalls && mathCalls.length > 0) {
-        const card = document.createElement('div');
-        card.className = 'source-card';
-        card.innerHTML = `<div class="source-card-header"><span>Python Math Execution</span><span class="badge math">deterministic</span></div>` +
-          mathCalls.map(m => `<div class="source-snippet"><code>${escapeHtml(m.expression)}</code> &rarr; <strong>${escapeHtml(String(m.result ?? m.error))}</strong></div>`).join('');
-        inspectorEl.appendChild(card);
-      }
-      if (!sources || sources.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'empty-inspector';
-        empty.textContent = 'No textbook sources cited (empty sources list returned).';
-        inspectorEl.appendChild(empty);
-        return;
-      }
-      for (const s of sources) {
-        const card = document.createElement('div');
-        card.className = 'source-card';
-        const title = s.label ? `${s.label} — ${s.section}` : s.section;
-        let html = `
-          <div class="source-card-header">
-            <span>${escapeHtml(title)}</span>
-            <span class="badge">PDF p. ${s.page} · ${escapeHtml(s.type)}</span>
-          </div>
-        `;
-        if (s.image_url) {
-          html += `<img class="source-img" src="${escapeHtml(s.image_url)}" alt="${escapeHtml(s.label || s.section)}" />`;
-        }
-        if (s.snippet) {
-          html += `<div class="source-snippet">${escapeHtml(s.snippet)}</div>`;
-        }
-        card.innerHTML = html;
-        inspectorEl.appendChild(card);
-      }
-    }
+    const clearBtn = document.getElementById('clear-btn');
+    const lightboxEl = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxClose = document.getElementById('lightbox-close');
 
     function escapeHtml(str) {
       return String(str)
@@ -317,13 +694,216 @@
         .replaceAll('"', '&quot;');
     }
 
+    function formatAnswerHtml(text) {
+      const escaped = escapeHtml(text);
+      const withInline = escaped
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+      const lines = withInline.split(/\r?\n/);
+      let html = '';
+      let listMode = null;
+
+      const closeList = () => {
+        if (listMode) {
+          html += listMode === 'ol' ? '</ol>' : '</ul>';
+          listMode = null;
+        }
+      };
+
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) {
+          closeList();
+          continue;
+        }
+        const olMatch = line.match(/^\d+\.\s+(.*)$/);
+        const ulMatch = line.match(/^[-*]\s+(.*)$/);
+        if (olMatch) {
+          if (listMode !== 'ol') { closeList(); html += '<ol>'; listMode = 'ol'; }
+          html += `<li>${olMatch[1]}</li>`;
+        } else if (ulMatch) {
+          if (listMode !== 'ul') { closeList(); html += '<ul>'; listMode = 'ul'; }
+          html += `<li>${ulMatch[1]}</li>`;
+        } else {
+          closeList();
+          html += `<p>${line}</p>`;
+        }
+      }
+      closeList();
+      return html || `<p>${withInline}</p>`;
+    }
+
+    function appendUserMessage(text) {
+      const row = document.createElement('div');
+      row.className = 'msg-row user';
+      row.innerHTML = `<div class="msg">${escapeHtml(text)}</div>`;
+      messagesEl.appendChild(row);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function appendPendingMessage() {
+      const row = document.createElement('div');
+      row.className = 'msg-row bot';
+      row.innerHTML = `<div class="msg"><div class="typing"><span></span><span></span><span></span></div></div>`;
+      messagesEl.appendChild(row);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return row;
+    }
+
+    function appendBotMessage(data, isError = false) {
+      const row = document.createElement('div');
+      row.className = 'msg-row bot';
+      const bubble = document.createElement('div');
+      bubble.className = isError ? 'msg error' : 'msg';
+      bubble.innerHTML = isError ? `<p>${escapeHtml(data)}</p>` : formatAnswerHtml(data.answer);
+
+      if (!isError) {
+        const footer = document.createElement('div');
+        footer.className = 'msg-footer';
+
+        const sources = data.sources || [];
+        if (sources.length === 0) {
+          const none = document.createElement('span');
+          none.className = 'cite-pill';
+          none.style.color = 'var(--muted)';
+          none.style.cursor = 'default';
+          none.textContent = 'No book sources cited';
+          footer.appendChild(none);
+        } else {
+          sources.forEach((s, idx) => {
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'cite-pill';
+            const prefix = s.label ? `${s.label} · ` : '';
+            pill.textContent = `${prefix}p.${s.page} (${s.type})`;
+            pill.addEventListener('click', () => {
+              renderInspector(data.sources, data.math_calls);
+              const card = document.getElementById(`source-card-${idx}`);
+              if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                card.classList.add('highlight');
+                setTimeout(() => card.classList.remove('highlight'), 1400);
+              }
+            });
+            footer.appendChild(pill);
+          });
+        }
+
+        if (data.math_calls && data.math_calls.length > 0) {
+          const mathBadge = document.createElement('span');
+          mathBadge.className = 'cite-pill math';
+          mathBadge.textContent = `Python math ×${data.math_calls.length}`;
+          footer.appendChild(mathBadge);
+        }
+
+        if (typeof data.latency_ms === 'number') {
+          const lat = document.createElement('span');
+          lat.className = 'latency-tag';
+          lat.textContent = `${(data.latency_ms / 1000).toFixed(2)}s`;
+          footer.appendChild(lat);
+        }
+
+        bubble.appendChild(footer);
+      }
+
+      row.appendChild(bubble);
+      messagesEl.appendChild(row);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function openLightbox(src, title) {
+      lightboxImg.src = src;
+      lightboxTitle.textContent = title;
+      lightboxEl.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxEl.addEventListener('click', (e) => { if (e.target === lightboxEl) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    function renderInspector(sources, mathCalls) {
+      inspectorBodyEl.innerHTML = '';
+      const validMath = (mathCalls || []).filter(m => m.ok);
+      const srcList = sources || [];
+      inspectorCountEl.textContent = srcList.length ? `${srcList.length} source${srcList.length > 1 ? 's' : ''}` : '';
+
+      if (validMath.length > 0) {
+        const mathCard = document.createElement('div');
+        mathCard.className = 'source-card';
+        mathCard.innerHTML = `
+          <div class="source-card-top">
+            <div class="source-title">Python Math Execution</div>
+            <span class="type-badge type-formula">deterministic</span>
+          </div>
+          ${validMath.map(m => `
+            <div class="math-row">
+              <span class="math-expr">${escapeHtml(m.expression.replaceAll('\n', '; '))}</span>
+              <span class="math-res">= ${escapeHtml(String(m.result))}</span>
+            </div>
+          `).join('')}
+        `;
+        inspectorBodyEl.appendChild(mathCard);
+      }
+
+      if (srcList.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'No textbook sources cited (empty sources list returned).';
+        inspectorBodyEl.appendChild(empty);
+        return;
+      }
+
+      srcList.forEach((s, idx) => {
+        const card = document.createElement('div');
+        card.className = 'source-card';
+        card.id = `source-card-${idx}`;
+        const title = s.label ? `${s.label} — ${s.section}` : s.section;
+
+        let html = `
+          <div class="source-card-top">
+            <div class="source-title">${escapeHtml(title)}</div>
+            <div class="source-meta">
+              <span class="type-badge type-${escapeHtml(s.type)}">${escapeHtml(s.type)}</span>
+              <span class="page-badge">PDF p. ${s.page}</span>
+            </div>
+          </div>
+        `;
+
+        if (s.image_url) {
+          html += `
+            <div class="img-frame" data-src="${escapeHtml(s.image_url)}" data-title="${escapeHtml(title)} (PDF p. ${s.page})">
+              <img src="${escapeHtml(s.image_url)}" alt="${escapeHtml(title)}" />
+              <span class="img-zoom-hint">Click to zoom</span>
+            </div>
+          `;
+        }
+
+        if (s.snippet) {
+          html += `<div class="source-snippet">${escapeHtml(s.snippet)}</div>`;
+        }
+
+        card.innerHTML = html;
+        const frame = card.querySelector('.img-frame');
+        if (frame) {
+          frame.addEventListener('click', () => openLightbox(frame.dataset.src, frame.dataset.title));
+        }
+        inspectorBodyEl.appendChild(card);
+      });
+    }
+
     async function submitQuestion(q) {
       const cleaned = q.trim();
       if (!cleaned) return;
-      appendMessage(cleaned, 'user');
+      appendUserMessage(cleaned);
       inputEl.value = '';
       sendBtn.disabled = true;
-      const pending = appendMessage('Searching book and reasoning…', 'bot');
+      const pending = appendPendingMessage();
 
       try {
         const res = await fetch('/api/ask', {
@@ -336,23 +916,15 @@
 
         if (!res.ok) {
           const msg = Array.isArray(data.detail) ? data.detail.map(d => d.msg).join('; ') : (data.detail || 'Request failed');
-          appendMessage(`Error (${res.status}): ${msg}`, 'bot error');
+          appendBotMessage(`Error (${res.status}): ${msg}`, true);
           return;
         }
 
-        const badges = (data.sources || []).map(s => {
-          const lbl = s.label ? `${s.label}, ` : '';
-          return `<span class="badge">${escapeHtml(lbl)}p.${s.page} (${escapeHtml(s.type)})</span>`;
-        });
-        if (data.math_calls && data.math_calls.length > 0) {
-          badges.push(`<span class="badge math">Python math ×${data.math_calls.length}</span>`);
-        }
-        badges.push(`<span>${data.latency_ms} ms</span>`);
-        appendMessage(data.answer, 'bot', badges.join(''));
+        appendBotMessage(data, false);
         renderInspector(data.sources, data.math_calls);
       } catch (err) {
         pending.remove();
-        appendMessage(`Network error: ${err.message}`, 'bot error');
+        appendBotMessage(`Network error: ${err.message}`, true);
       } finally {
         sendBtn.disabled = false;
         inputEl.focus();
@@ -364,8 +936,25 @@
       submitQuestion(inputEl.value);
     });
 
-    document.querySelectorAll('.sample-btn').forEach(btn => {
+    document.querySelectorAll('.chip').forEach(btn => {
       btn.addEventListener('click', () => submitQuestion(btn.dataset.q));
+    });
+
+    clearBtn.addEventListener('click', () => {
+      messagesEl.innerHTML = `
+        <div class="msg-row bot">
+          <div class="msg">
+            <p>Ask any question about <strong>Machine Learning Essentials</strong> (48 pages). Answers are grounded strictly in the textbook's prose, 15 tables, 18 figures, and formulas—with calculations verified in Python.</p>
+          </div>
+        </div>
+      `;
+      inspectorCountEl.textContent = '';
+      inspectorBodyEl.innerHTML = `
+        <div class="empty-state">
+          Ask a question or click one of the prompt chips to view the exact textbook section, PDF page number, cropped figure/table preview, and Python math execution trace.
+        </div>
+      `;
+      inputEl.focus();
     });
   </script>
 </body>
